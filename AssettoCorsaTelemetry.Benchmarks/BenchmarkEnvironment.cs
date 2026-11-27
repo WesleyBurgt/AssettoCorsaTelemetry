@@ -49,8 +49,7 @@ public sealed class BenchmarkEnvironment : IAsyncDisposable
         var network = new NetworkBuilder().Build();
         await network.CreateAsync(ct);
 
-        var db = new PostgreSqlBuilder()
-            .WithImage("timescale/timescaledb:latest-pg16")
+        var db = new PostgreSqlBuilder("timescale/timescaledb:latest-pg16")
             .WithDatabase(DbName)
             .WithUsername(DbUser)
             .WithPassword(DbPassword)
@@ -58,8 +57,7 @@ public sealed class BenchmarkEnvironment : IAsyncDisposable
             .WithNetworkAliases(DbAlias)
             .Build();
 
-        var rabbit = new RabbitMqBuilder()
-            .WithImage("rabbitmq:4-management")
+        var rabbit = new RabbitMqBuilder("rabbitmq:4-management")
             .WithUsername(RabbitUser)
             .WithPassword(RabbitPassword)
             .WithNetwork(network)
@@ -85,8 +83,7 @@ public sealed class BenchmarkEnvironment : IAsyncDisposable
             await context.Database.MigrateAsync(ct);
         }
 
-        var processor = new ContainerBuilder()
-            .WithImage(image)
+        var processor = new ContainerBuilder(image)
             .WithNetwork(network)
             .WithEnvironment("ConnectionStrings__DefaultConnection",
                 $"Host={DbAlias};Port=5432;Database={DbName};Username={DbUser};Password={DbPassword}")
