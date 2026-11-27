@@ -18,10 +18,18 @@
       <PackageReference Include="MassTransit.RabbitMQ" Version="8.5.12" />
       <PackageReference Include="NBomber" Version="6.7.1" />
       <PackageReference Include="NBomber.AMQP" Version="0.2.2" />
+      <PackageReference Include="Testcontainers" Version="4.17.0" />
+      <PackageReference Include="Testcontainers.PostgreSql" Version="4.17.0" />
+      <PackageReference Include="Testcontainers.RabbitMq" Version="4.17.0" />
+      <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.12">
+          <PrivateAssets>all</PrivateAssets>
+          <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      </PackageReference>
     </ItemGroup>
 
     <ItemGroup>
       <ProjectReference Include="..\AssettoCorsaTelemetry.Dtos\AssettoCorsaTelemetry.Dtos.csproj" />
+      <ProjectReference Include="..\AssettoCorsaTelemetry.Dal\AssettoCorsaTelemetry.Dal.csproj" />
     </ItemGroup>
 
 </Project>

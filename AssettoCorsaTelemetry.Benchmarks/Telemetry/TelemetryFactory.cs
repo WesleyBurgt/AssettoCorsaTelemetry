@@ -77,7 +77,7 @@ public static class TelemetryFactory
                 Steering = RandomFloat(-320, 320),
                 SuspensionHeight = RandomFloatArray(4, 0.005f, 0.08f),
                 Throttle = RandomFloat(0, 1),
-                Timestamp = DateTimeOffset.Now,
+                Timestamp = DateTimeOffset.UtcNow,
                 TyreDirtyLevel = RandomFloatArray(4, 0, 2.5f),
                 TyreLoadedRadius = RandomFloatArray(4, 0.25f, 0.34f),
                 TyreRadius = [0.34f, 0.34f, 0.3525f, 0.3525f],

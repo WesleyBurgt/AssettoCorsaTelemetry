@@ -4,6 +4,7 @@ using AssettoCorsaTelemetry.Core.Interfaces;
 using AssettoCorsaTelemetry.Dal.Postgresql;
 using Microsoft.Extensions.Options;
 using Npgsql;
+using NpgsqlTypes;
 
 namespace AssettoCorsaTelemetry.Dal.Repositories;
 
@@ -110,7 +111,7 @@ public class PhysicsDataRepository(AppDbContext db, IOptions<AppSettings> appSet
             
             float[] carCoordinates = [data.CarCoordinates.X, data.CarCoordinates.Y, data.CarCoordinates.Z];
 
-            await writer.WriteAsync(data.Timestamp, cancellationToken);
+            await writer.WriteAsync(data.Timestamp.ToUniversalTime(), NpgsqlDbType.TimestampTz, cancellationToken);
             await writer.WriteAsync(data.Id, cancellationToken);
             await writer.WriteAsync(data.SessionId, cancellationToken);
             await writer.WriteAsync(data.AccGForces.Frontal, cancellationToken);
