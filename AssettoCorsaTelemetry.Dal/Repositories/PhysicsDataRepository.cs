@@ -148,11 +148,11 @@ public class PhysicsDataRepository(AppDbContext db, IOptions<AppSettings> appSet
             await writer.WriteAsync(data.Load.RearRight, cancellationToken);
             await writer.WriteAsync(data.Mz.FrontLeft, cancellationToken);
             await writer.WriteAsync(data.Mz.FrontRight, cancellationToken);
-            await writer.WriteAsync(data.Mz.RearRight, cancellationToken);
+            await writer.WriteAsync(data.Mz.RearLeft, cancellationToken);
             await writer.WriteAsync(data.Mz.RearRight, cancellationToken);
             await writer.WriteAsync(data.NdSlip.FrontLeft, cancellationToken);
             await writer.WriteAsync(data.NdSlip.FrontRight, cancellationToken);
-            await writer.WriteAsync(data.NdSlip.RearRight, cancellationToken);
+            await writer.WriteAsync(data.NdSlip.RearLeft, cancellationToken);
             await writer.WriteAsync(data.NdSlip.RearRight, cancellationToken);
             await writer.WriteAsync(data.SlipAngleContactPatch.FrontLeft, cancellationToken);
             await writer.WriteAsync(data.SlipAngleContactPatch.FrontRight, cancellationToken);
@@ -194,7 +194,7 @@ public class PhysicsDataRepository(AppDbContext db, IOptions<AppSettings> appSet
             await writer.WriteAsync(data.WheelAngularSpeed.FrontLeft, cancellationToken);
             await writer.WriteAsync(data.WheelAngularSpeed.FrontRight, cancellationToken);
             await writer.WriteAsync(data.WheelAngularSpeed.RearLeft, cancellationToken);
-            await writer.WriteAsync(data.WheelAngularSpeed.FrontRight, cancellationToken);
+            await writer.WriteAsync(data.WheelAngularSpeed.RearRight, cancellationToken);
         }
 
         await writer.CompleteAsync(cancellationToken);
