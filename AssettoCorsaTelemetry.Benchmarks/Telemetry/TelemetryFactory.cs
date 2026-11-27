@@ -34,7 +34,7 @@ public static class TelemetryFactory
     
     private static int RandomInt(int min, int max) => Random.Shared.Next(min, max);
     
-    private static bool RandomBool() => Random.Shared.Next(0, 1) == 0;
+    private static bool RandomBool() => Random.Shared.Next(0, 2) == 0;
 
     public static TelemetryReceived Create(Guid sessionId)
     {
