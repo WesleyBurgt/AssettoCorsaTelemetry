@@ -95,6 +95,31 @@ services:
         condition: service_healthy
       db:
         condition: service_healthy
+        
+  benchmarks:
+    profiles: ["benchmark"]
+    build:
+      context: .
+      dockerfile: AssettoCorsaTelemetry.Benchmarks/Dockerfile
+    user: root
+    working_dir: /results
+    entrypoint: ["dotnet", "/app/AssettoCorsaTelemetry.Benchmarks.dll"]
+    environment:
+      BENCH_MESSAGES_PER_SECOND: ${BENCH_MESSAGES_PER_SECOND:-1000}
+      BENCH_DURATION_SECONDS: ${BENCH_DURATION_SECONDS:-30}
+      BENCH_WARM_UP_SECONDS: ${BENCH_WARM_UP_SECONDS:-10}
+      BENCH_INTERVAL_SECONDS: ${BENCH_INTERVAL_SECONDS:-1}
+      BENCH_MIN_DELIVER_RATE: ${BENCH_MIN_DELIVER_RATE:-333}
+      BENCH_MAX_LOSS_PCT: ${BENCH_MAX_LOSS_PCT:-0.1}
+      BENCH_OUTPUT: /results/${BENCH_OUTPUT:-benchmark-results.json}
+      SOLUTION_ROOT: /src
+      TESTCONTAINERS_HOST_OVERRIDE: host.docker.internal
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - .:/src:ro
+      - ./benchmark-output:/results
 
 volumes:
   rabbitmq_data:

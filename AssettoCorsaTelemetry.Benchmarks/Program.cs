@@ -36,3 +36,35 @@ Console.WriteLine($"Not inserted               : {mq.Published - inserted:N0} " 
 Console.WriteLine($"Avg deliver rate           : {mq.AvgDeliverRate:N0} msg/s over {mq.DeliveryWindow.TotalSeconds:F0}s");
 Console.WriteLine($"Avg of broker-reported rate: {mq.AvgReportedRate:N0} msg/s (peak {mq.PeakReportedRate:N0})");
 Console.WriteLine("=========================================");
+
+// post to CI/CD
+double lossPct = mq.Published > 0 ? (mq.Published - inserted) * 100.0 / mq.Published : 0;
+
+var summary = new
+{
+    mq.Published,
+    mq.Delivered,
+    Inserted = inserted,
+    LossPct = lossPct,
+    mq.AvgDeliverRate,
+    mq.AvgReportedRate,
+    mq.PeakReportedRate,
+    Settings = new
+    {
+        telemetrySettings.MessagesPerSecond,
+        DurationSeconds = telemetrySettings.Duration.TotalSeconds
+    }
+};
+await File.WriteAllTextAsync(
+    telemetrySettings.OutputPath,
+    System.Text.Json.JsonSerializer.Serialize(summary, new System.Text.Json.JsonSerializerOptions { WriteIndented = true }));
+
+var failures = new List<string>();
+if (lossPct > telemetrySettings.MaxLossPct) 
+    failures.Add($"Loss {lossPct:F2}% > {telemetrySettings.MaxLossPct}%");
+if (mq.AvgDeliverRate < telemetrySettings.MinDeliverRate) 
+    failures.Add($"Deliver rate {mq.AvgDeliverRate:N0} < {telemetrySettings.MinDeliverRate:N0} msg/s");
+
+foreach (var f in failures) 
+    Console.Error.WriteLine("FAIL: " + f);
+return failures.Count == 0 ? 0 : 1;
