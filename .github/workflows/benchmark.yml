@@ -1,0 +1,57 @@
+name: benchmark
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "AssettoCorsaTelemetry.**/**"
+      - "compose.yaml"
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BENCH_MESSAGES_PER_SECOND: "500"
+      BENCH_DURATION_SECONDS: "30"
+      BENCH_WARM_UP_SECONDS: "10"
+      BENCH_INTERVAL_SECONDS: "1"
+      BENCH_MIN_DELIVER_RATE: "333"
+      BENCH_MAX_LOSS_PCT: "0.1"
+      BENCH_OUTPUT: ${{ github.workspace }}/benchmark-results.json
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('**/*.csproj') }}
+          restore-keys: nuget-${{ runner.os }}-
+
+      - name: Run benchmark
+        working-directory: AssettoCorsaTelemetry.Benchmarks
+        run: dotnet run -c Release
+
+      - name: Job summary
+        if: always()
+        run: |
+          if [ -f benchmark-results.json ]; then
+            echo '### Benchmark results' >> "$GITHUB_STEP_SUMMARY"
+            echo '```json' >> "$GITHUB_STEP_SUMMARY"
+            cat benchmark-results.json >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-results
+          path: |
+            benchmark-results.json
+            AssettoCorsaTelemetry.Benchmarks/**/reports/**
+          if-no-files-found: warn

@@ -28,11 +28,11 @@ public sealed class BenchmarkEnvironment : IAsyncDisposable
     private readonly IFutureDockerImage _processorImage;
 
     public ushort RabbitMqManagementPort => _rabbit.GetMappedPublicPort(RabbitPublicPort);
-    public string RabbitMqHost => _rabbit.Hostname;
+    public string RabbitMqHost => ResolveHost(_rabbit);
     public ushort RabbitMqPort => _rabbit.GetMappedPublicPort(RabbitMqBuilder.RabbitMqPort);
     public string RabbitMqUser => RabbitUser;
     public string RabbitMqPassword => RabbitPassword;
-    public string HostConnectionString => _db.GetConnectionString();
+    public string HostConnectionString => ResolveConnectionString();
 
     private BenchmarkEnvironment(INetwork network, PostgreSqlContainer db, RabbitMqContainer rabbit,
         IFutureDockerImage processorImage, IContainer processor)
@@ -110,7 +110,7 @@ public sealed class BenchmarkEnvironment : IAsyncDisposable
         {
             await using var cmd = new NpgsqlCommand("""SELECT count(*) FROM "PhysicsData" """, conn);
             long current = (long)(await cmd.ExecuteScalarAsync(ct))!;
-            if (current == last) return current;   // unchanged over 2s => drained
+            if (current == last) return current; // unchanged over 2s => drained
             last = current;
             await Task.Delay(TimeSpan.FromSeconds(2), ct);
         }
@@ -119,10 +119,31 @@ public sealed class BenchmarkEnvironment : IAsyncDisposable
 
     private static string FindSolutionRoot()
     {
+        var overridePath = Environment.GetEnvironmentVariable("SOLUTION_ROOT");
+        if (!string.IsNullOrWhiteSpace(overridePath) && File.Exists(Path.Combine(overridePath, "compose.yaml")))
+            return overridePath;
+
         var dir = new DirectoryInfo(AppContext.BaseDirectory);
         while (dir != null && !File.Exists(Path.Combine(dir.FullName, "compose.yaml")))
             dir = dir.Parent;
         return dir?.FullName ?? throw new DirectoryNotFoundException("Could not find solution root (compose.yaml)");
+    }
+    
+    private static string ResolveHost(IContainer container)
+    {
+        if (!string.IsNullOrWhiteSpace(container.Hostname))
+            return container.Hostname;
+
+        var overrideHost = Environment.GetEnvironmentVariable("TESTCONTAINERS_HOST_OVERRIDE");
+        return string.IsNullOrWhiteSpace(overrideHost) ? "localhost" : overrideHost;
+    }
+
+    private string ResolveConnectionString()
+    {
+        var builder = new NpgsqlConnectionStringBuilder(_db.GetConnectionString());
+        if (string.IsNullOrWhiteSpace(builder.Host))
+            builder.Host = ResolveHost(_db);
+        return builder.ConnectionString;
     }
 
     public async ValueTask DisposeAsync()
