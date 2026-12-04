@@ -1,0 +1,256 @@
+{
+  "apiVersion": "dashboard.grafana.app/v2",
+  "kind": "Dashboard",
+  "metadata": {
+    "name": "ad9s6nz",
+    "namespace": "default",
+    "uid": "c6227a15-13b9-47d7-9f63-11cfcc1c6b21",
+    "resourceVersion": "1796382940350012",
+    "generation": 4,
+    "creationTimestamp": "2026-11-17T15:00:05Z",
+    "labels": {
+      "grafana.app/deprecatedInternalID": "1510919696248832"
+    },
+    "annotations": {
+      "grafana.app/createdBy": "user:cg4l0db6l5zi8f",
+      "grafana.app/saved-from-ui": "Grafana v13.3.1 (da3aa3ff57)",
+      "grafana.app/updatedBy": "anonymous:0",
+      "grafana.app/updatedTimestamp": "2026-12-04T11:15:40Z"
+    }
+  },
+  "spec": {
+    "annotations": [
+      {
+        "kind": "AnnotationQuery",
+        "spec": {
+          "query": {
+            "kind": "DataQuery",
+            "group": "grafana",
+            "version": "v0",
+            "datasource": {
+              "name": "-- Grafana --"
+            },
+            "spec": {}
+          },
+          "enable": true,
+          "hide": true,
+          "iconColor": "rgba(0, 211, 255, 1)",
+          "name": "Annotations & Alerts",
+          "builtIn": true
+        }
+      }
+    ],
+    "cursorSync": "Off",
+    "editable": true,
+    "elements": {
+      "panel-1": {
+        "kind": "Panel",
+        "spec": {
+          "id": 1,
+          "title": "Speed panel",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "grafana-postgresql-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "telemetry-db"
+                      },
+                      "spec": {
+                        "dataset": "appdb",
+                        "editorMode": "code",
+                        "format": "table",
+                        "rawQuery": true,
+                        "rawSql": "WITH LapStatistics AS (\r\n    SELECT\r\n        \"SessionId\",\r\n        \"LapCount\",\r\n        MIN(\"LapTime\") AS \"StartTime\",\r\n        MAX(\"LapTime\") AS \"EndTime\"\r\n    FROM \"PhysicsData\"\r\n    GROUP BY \"SessionId\", \"LapCount\"\r\n),\r\nLapStartTimestamps AS (\r\n    SELECT DISTINCT ON (\"SessionId\", \"LapCount\")\r\n        \"SessionId\",\r\n        \"LapCount\",\r\n        \"Timestamp\" AS \"StartTimestamp\"\r\n    FROM \"PhysicsData\"\r\n    ORDER BY \"SessionId\", \"LapCount\", \"LapTime\" ASC, \"Timestamp\" ASC\r\n),\r\nCompleteLaps AS (\r\n    SELECT\r\n        current_lap.*,\r\n        start_lap.\"StartTimestamp\"\r\n    FROM LapStatistics current_lap\r\n    INNER JOIN LapStartTimestamps start_lap\r\n        ON start_lap.\"SessionId\" = current_lap.\"SessionId\"\r\n        AND start_lap.\"LapCount\" = current_lap.\"LapCount\"\r\n    WHERE\r\n        current_lap.\"StartTime\" <= INTERVAL '1 seconds'\r\n        AND EXISTS (\r\n            SELECT 1\r\n            FROM LapStatistics next_lap\r\n            WHERE next_lap.\"SessionId\" = current_lap.\"SessionId\"\r\n              AND next_lap.\"LapCount\" = current_lap.\"LapCount\" + 1\r\n        )\r\n)\r\nSELECT\r\n    EXTRACT(EPOCH FROM p.\"LapTime\") AS \"LapTimeSeconds\",\r\n    p.\"SessionId\"::text || ' - Lap ' || p.\"LapCount\" AS \"Series\",\r\n    p.\"SpeedKmh\"\r\nFROM \"PhysicsData\" p\r\nINNER JOIN CompleteLaps cl\r\n    ON cl.\"SessionId\" = p.\"SessionId\"\r\n    AND cl.\"LapCount\" = p.\"LapCount\"\r\nWHERE\r\n    p.\"Timestamp\" >= cl.\"StartTimestamp\"\r\nORDER BY\r\n    p.\"SessionId\",\r\n    p.\"LapCount\",\r\n    p.\"LapTime\";",
+                        "sql": {
+                          "columns": [
+                            {
+                              "parameters": [],
+                              "type": "function"
+                            }
+                          ],
+                          "groupBy": [
+                            {
+                              "property": {
+                                "type": "string"
+                              },
+                              "type": "groupBy"
+                            }
+                          ],
+                          "limit": 50
+                        },
+                        "table": "\"PhysicsData\""
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [
+                {
+                  "kind": "Transformation",
+                  "group": "partitionByValues",
+                  "spec": {
+                    "options": {
+                      "fields": [
+                        "Series"
+                      ],
+                      "keepFields": false,
+                      "naming": {
+                        "asLabels": true
+                      }
+                    }
+                  }
+                }
+              ],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "xychart",
+            "version": "13.3.1",
+            "spec": {
+              "options": {
+                "legend": {
+                  "calcs": [],
+                  "displayMode": "list",
+                  "placement": "bottom",
+                  "showLegend": true
+                },
+                "mapping": "auto",
+                "series": [
+                  {
+                    "x": {
+                      "matcher": {
+                        "id": "byName",
+                        "options": "LapTimeSeconds"
+                      }
+                    },
+                    "y": {
+                      "matcher": {
+                        "id": "byName",
+                        "options": "SpeedKmh"
+                      }
+                    }
+                  }
+                ],
+                "tooltip": {
+                  "hideZeros": false,
+                  "mode": "single",
+                  "sort": "none"
+                }
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "green"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "palette-classic"
+                  },
+                  "custom": {
+                    "axisBorderShow": false,
+                    "axisCenteredZero": false,
+                    "axisColorMode": "text",
+                    "axisLabel": "",
+                    "axisPlacement": "auto",
+                    "fillOpacity": 50,
+                    "hideFrom": {
+                      "legend": false,
+                      "tooltip": false,
+                      "viz": false
+                    },
+                    "lineWidth": 2,
+                    "pointShape": "circle",
+                    "pointSize": {
+                      "fixed": 5
+                    },
+                    "pointStrokeWidth": 1,
+                    "scaleDistribution": {
+                      "type": "linear"
+                    },
+                    "show": "lines"
+                  },
+                  "fieldMinMax": false
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      }
+    },
+    "layout": {
+      "kind": "AutoGridLayout",
+      "spec": {
+        "maxColumnCount": 3,
+        "columnWidthMode": "standard",
+        "rowHeightMode": "standard",
+        "items": [
+          {
+            "kind": "AutoGridLayoutItem",
+            "spec": {
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-1"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "links": [],
+    "liveNow": false,
+    "preload": false,
+    "tags": [],
+    "timeSettings": {
+      "timezone": "browser",
+      "from": "1970-01-01T00:00:00.000Z",
+      "to": "1970-01-01T00:00:00.145Z",
+      "autoRefresh": "",
+      "autoRefreshIntervals": [
+        "5s",
+        "10s",
+        "30s",
+        "1m",
+        "5m",
+        "15m",
+        "30m",
+        "1h",
+        "2h",
+        "1d"
+      ],
+      "hideTimepicker": false,
+      "fiscalYearStartMonth": 0
+    },
+    "title": "speed dashboard",
+    "variables": [],
+    "preferences": {
+      "layout": {
+        "kind": "AutoGridLayout",
+        "spec": {
+          "maxColumnCount": 3,
+          "columnWidthMode": "standard",
+          "rowHeightMode": "standard",
+          "items": []
+        }
+      }
+    }
+  }
+}
