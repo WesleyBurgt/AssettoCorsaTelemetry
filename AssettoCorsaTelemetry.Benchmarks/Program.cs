@@ -52,6 +52,7 @@ var summary = new
     Settings = new
     {
         telemetrySettings.MessagesPerSecond,
+        telemetrySettings.SessionCount,
         DurationSeconds = telemetrySettings.Duration.TotalSeconds
     }
 };

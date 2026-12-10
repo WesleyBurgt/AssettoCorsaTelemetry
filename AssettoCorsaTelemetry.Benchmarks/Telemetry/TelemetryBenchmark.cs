@@ -9,7 +9,9 @@ public class TelemetryBenchmark(IBusControl bus, TelemetryBenchmarkSettings sett
     public async Task RunAsync()
     {
         await bus.StartAsync();
-        var sessionId = Guid.NewGuid();
+        var sessionIds = Enumerable.Range(0, settings.SessionCount)
+            .Select(_ => Guid.NewGuid())
+            .ToArray();
 
         try
         {
@@ -19,6 +21,7 @@ public class TelemetryBenchmark(IBusControl bus, TelemetryBenchmarkSettings sett
                     {
                         try
                         {
+                            var sessionId = sessionIds[Random.Shared.Next(sessionIds.Length)];
                             var telemetry = TelemetryFactory.Create(sessionId);
 
                             await bus.Publish(telemetry);
