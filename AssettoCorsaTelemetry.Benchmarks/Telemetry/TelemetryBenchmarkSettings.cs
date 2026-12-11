@@ -4,7 +4,7 @@ namespace AssettoCorsaTelemetry.Benchmarks.Telemetry;
 
 public class TelemetryBenchmarkSettings
 {
-    public int MessagesPerSecond { get; } = EnvInt("BENCH_MESSAGES_PER_SECOND", 10000);
+    public int MessagesPerSecond { get; } = EnvInt("BENCH_MESSAGES_PER_SECOND", 1000);
     public int SessionCount { get; } = EnvInt("BENCH_SESSION_COUNT", 10);
     public TimeSpan Duration { get; } = TimeSpan.FromSeconds(EnvInt("BENCH_DURATION_SECONDS", 30));
     public TimeSpan WarmUp { get; } = TimeSpan.FromSeconds(EnvInt("BENCH_WARM_UP_SECONDS", 10));
