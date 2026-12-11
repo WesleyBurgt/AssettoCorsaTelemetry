@@ -43,11 +43,9 @@ builder.Services.AddMassTransit(x =>
     x.AddConsumer<PhysicsDataBatchConsumer>(cfg =>
     {
         cfg.Options<BatchOptions>(options => options
-            .SetMessageLimit(1000)
+            .SetMessageLimit(100)
             .SetTimeLimit(TimeSpan.FromMilliseconds(250))
-            .SetConcurrencyLimit(2)
-            .GroupBy<TelemetryReceived, Guid>(
-                context => context.Message.Data.SessionId));
+            .SetConcurrencyLimit(2));
     });
     
     x.AddConsumer<SessionBatchConsumer>(cfg =>

@@ -49,6 +49,9 @@ namespace AssettoCorsaTelemetry.DAL.Migrations
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid");
 
+                    b.Property<Guid>("SessionId")
+                        .HasColumnType("uuid");
+
                     b.Property<float>("Brake")
                         .HasColumnType("real");
 
@@ -101,9 +104,6 @@ namespace AssettoCorsaTelemetry.DAL.Migrations
                     b.Property<TimeSpan>("LapTime")
                         .HasColumnType("interval");
 
-                    b.Property<Guid>("SessionId")
-                        .HasColumnType("uuid");
-
                     b.Property<float>("SpeedKmh")
                         .HasColumnType("real");
 
@@ -119,7 +119,7 @@ namespace AssettoCorsaTelemetry.DAL.Migrations
                     b.Property<float>("Throttle")
                         .HasColumnType("real");
 
-                    b.HasKey("Timestamp", "Id");
+                    b.HasKey("Timestamp", "Id", "SessionId");
 
                     b.ToTable("PhysicsData", (string)null);
                 });
@@ -173,6 +173,9 @@ namespace AssettoCorsaTelemetry.DAL.Migrations
                             b1.Property<Guid>("PhysicsDataId")
                                 .HasColumnType("uuid");
 
+                            b1.Property<Guid>("PhysicsDataSessionId")
+                                .HasColumnType("uuid");
+
                             b1.Property<float>("Frontal")
                                 .HasColumnType("real");
 
@@ -182,12 +185,12 @@ namespace AssettoCorsaTelemetry.DAL.Migrations
                             b1.Property<float>("Vertical")
                                 .HasColumnType("real");
 
-                            b1.HasKey("PhysicsDataTimestamp", "PhysicsDataId");
+                            b1.HasKey("PhysicsDataTimestamp", "PhysicsDataId", "PhysicsDataSessionId");
 
                             b1.ToTable("PhysicsData");
 
                             b1.WithOwner()
-                                .HasForeignKey("PhysicsDataTimestamp", "PhysicsDataId");
+                                .HasForeignKey("PhysicsDataTimestamp", "PhysicsDataId", "PhysicsDataSessionId");
                         });
 
                     b.OwnsOne("AssettoCorsaTelemetry.Core.Entities.WheelData", "CamberRad", b1 =>
@@ -198,6 +201,9 @@ namespace AssettoCorsaTelemetry.DAL.Migrations
                             b1.Property<Guid>("PhysicsDataId")
                                 .HasColumnType("uuid");
 
+                            b1.Property<Guid>("PhysicsDataSessionId")
+                                .HasColumnType("uuid");
+
                             b1.Property<float>("FrontLeft")
                                 .HasColumnType("real");
 
@@ -210,12 +216,12 @@ namespace AssettoCorsaTelemetry.DAL.Migrations
                             b1.Property<float>("RearRight")
                                 .HasColumnType("real");
 
-                            b1.HasKey("PhysicsDataTimestamp", "PhysicsDataId");
+                            b1.HasKey("PhysicsDataTimestamp", "PhysicsDataId", "PhysicsDataSessionId");
 
                             b1.ToTable("PhysicsData");
 
                             b1.WithOwner()
-                                .HasForeignKey("PhysicsDataTimestamp", "PhysicsDataId");
+                                .HasForeignKey("PhysicsDataTimestamp", "PhysicsDataId", "PhysicsDataSessionId");
                         });
 
                     b.OwnsOne("AssettoCorsaTelemetry.Core.Entities.WheelData", "Dy", b1 =>
@@ -226,6 +232,9 @@ namespace AssettoCorsaTelemetry.DAL.Migrations
                             b1.Property<Guid>("PhysicsDataId")
                                 .HasColumnType("uuid");
 
+                            b1.Property<Guid>("PhysicsDataSessionId")
+                                .HasColumnType("uuid");
+
                             b1.Property<float>("FrontLeft")
                                 .HasColumnType("real");
 
@@ -238,12 +247,12 @@ namespace AssettoCorsaTelemetry.DAL.Migrations
                             b1.Property<float>("RearRight")
                                 .HasColumnType("real");
 
-                            b1.HasKey("PhysicsDataTimestamp", "PhysicsDataId");
+                            b1.HasKey("PhysicsDataTimestamp", "PhysicsDataId", "PhysicsDataSessionId");
 
                             b1.ToTable("PhysicsData");
 
                             b1.WithOwner()
-                                .HasForeignKey("PhysicsDataTimestamp", "PhysicsDataId");
+                                .HasForeignKey("PhysicsDataTimestamp", "PhysicsDataId", "PhysicsDataSessionId");
                         });
 
                     b.OwnsOne("AssettoCorsaTelemetry.Core.Entities.WheelData", "Load", b1 =>
@@ -254,6 +263,9 @@ namespace AssettoCorsaTelemetry.DAL.Migrations
                             b1.Property<Guid>("PhysicsDataId")
                                 .HasColumnType("uuid");
 
+                            b1.Property<Guid>("PhysicsDataSessionId")
+                                .HasColumnType("uuid");
+
                             b1.Property<float>("FrontLeft")
                                 .HasColumnType("real");
 
@@ -266,12 +278,12 @@ namespace AssettoCorsaTelemetry.DAL.Migrations
                             b1.Property<float>("RearRight")
                                 .HasColumnType("real");
 
-                            b1.HasKey("PhysicsDataTimestamp", "PhysicsDataId");
+                            b1.HasKey("PhysicsDataTimestamp", "PhysicsDataId", "PhysicsDataSessionId");
 
                             b1.ToTable("PhysicsData");
 
                             b1.WithOwner()
-                                .HasForeignKey("PhysicsDataTimestamp", "PhysicsDataId");
+                                .HasForeignKey("PhysicsDataTimestamp", "PhysicsDataId", "PhysicsDataSessionId");
                         });
 
                     b.OwnsOne("AssettoCorsaTelemetry.Core.Entities.WheelData", "Mz", b1 =>
@@ -282,6 +294,9 @@ namespace AssettoCorsaTelemetry.DAL.Migrations
                             b1.Property<Guid>("PhysicsDataId")
                                 .HasColumnType("uuid");
 
+                            b1.Property<Guid>("PhysicsDataSessionId")
+                                .HasColumnType("uuid");
+
                             b1.Property<float>("FrontLeft")
                                 .HasColumnType("real");
 
@@ -294,12 +309,12 @@ namespace AssettoCorsaTelemetry.DAL.Migrations
                             b1.Property<float>("RearRight")
                                 .HasColumnType("real");
 
-                            b1.HasKey("PhysicsDataTimestamp", "PhysicsDataId");
+                            b1.HasKey("PhysicsDataTimestamp", "PhysicsDataId", "PhysicsDataSessionId");
 
                             b1.ToTable("PhysicsData");
 
                             b1.WithOwner()
-                                .HasForeignKey("PhysicsDataTimestamp", "PhysicsDataId");
+                                .HasForeignKey("PhysicsDataTimestamp", "PhysicsDataId", "PhysicsDataSessionId");
                         });
 
                     b.OwnsOne("AssettoCorsaTelemetry.Core.Entities.WheelData", "NdSlip", b1 =>
@@ -310,6 +325,9 @@ namespace AssettoCorsaTelemetry.DAL.Migrations
                             b1.Property<Guid>("PhysicsDataId")
                                 .HasColumnType("uuid");
 
+                            b1.Property<Guid>("PhysicsDataSessionId")
+                                .HasColumnType("uuid");
+
                             b1.Property<float>("FrontLeft")
                                 .HasColumnType("real");
 
@@ -322,12 +340,12 @@ namespace AssettoCorsaTelemetry.DAL.Migrations
                             b1.Property<float>("RearRight")
                                 .HasColumnType("real");
 
-                            b1.HasKey("PhysicsDataTimestamp", "PhysicsDataId");
+                            b1.HasKey("PhysicsDataTimestamp", "PhysicsDataId", "PhysicsDataSessionId");
 
                             b1.ToTable("PhysicsData");
 
                             b1.WithOwner()
-                                .HasForeignKey("PhysicsDataTimestamp", "PhysicsDataId");
+                                .HasForeignKey("PhysicsDataTimestamp", "PhysicsDataId", "PhysicsDataSessionId");
                         });
 
                     b.OwnsOne("AssettoCorsaTelemetry.Core.Entities.WheelData", "SlipAngle", b1 =>
@@ -338,6 +356,9 @@ namespace AssettoCorsaTelemetry.DAL.Migrations
                             b1.Property<Guid>("PhysicsDataId")
                                 .HasColumnType("uuid");
 
+                            b1.Property<Guid>("PhysicsDataSessionId")
+                                .HasColumnType("uuid");
+
                             b1.Property<float>("FrontLeft")
                                 .HasColumnType("real");
 
@@ -350,12 +371,12 @@ namespace AssettoCorsaTelemetry.DAL.Migrations
                             b1.Property<float>("RearRight")
                                 .HasColumnType("real");
 
-                            b1.HasKey("PhysicsDataTimestamp", "PhysicsDataId");
+                            b1.HasKey("PhysicsDataTimestamp", "PhysicsDataId", "PhysicsDataSessionId");
 
                             b1.ToTable("PhysicsData");
 
                             b1.WithOwner()
-                                .HasForeignKey("PhysicsDataTimestamp", "PhysicsDataId");
+                                .HasForeignKey("PhysicsDataTimestamp", "PhysicsDataId", "PhysicsDataSessionId");
                         });
 
                     b.OwnsOne("AssettoCorsaTelemetry.Core.Entities.WheelData", "SlipAngleContactPatch", b1 =>
@@ -366,6 +387,9 @@ namespace AssettoCorsaTelemetry.DAL.Migrations
                             b1.Property<Guid>("PhysicsDataId")
                                 .HasColumnType("uuid");
 
+                            b1.Property<Guid>("PhysicsDataSessionId")
+                                .HasColumnType("uuid");
+
                             b1.Property<float>("FrontLeft")
                                 .HasColumnType("real");
 
@@ -378,12 +402,12 @@ namespace AssettoCorsaTelemetry.DAL.Migrations
                             b1.Property<float>("RearRight")
                                 .HasColumnType("real");
 
-                            b1.HasKey("PhysicsDataTimestamp", "PhysicsDataId");
+                            b1.HasKey("PhysicsDataTimestamp", "PhysicsDataId", "PhysicsDataSessionId");
 
                             b1.ToTable("PhysicsData");
 
                             b1.WithOwner()
-                                .HasForeignKey("PhysicsDataTimestamp", "PhysicsDataId");
+                                .HasForeignKey("PhysicsDataTimestamp", "PhysicsDataId", "PhysicsDataSessionId");
                         });
 
                     b.OwnsOne("AssettoCorsaTelemetry.Core.Entities.WheelData", "SlipRatio", b1 =>
@@ -394,6 +418,9 @@ namespace AssettoCorsaTelemetry.DAL.Migrations
                             b1.Property<Guid>("PhysicsDataId")
                                 .HasColumnType("uuid");
 
+                            b1.Property<Guid>("PhysicsDataSessionId")
+                                .HasColumnType("uuid");
+
                             b1.Property<float>("FrontLeft")
                                 .HasColumnType("real");
 
@@ -406,12 +433,12 @@ namespace AssettoCorsaTelemetry.DAL.Migrations
                             b1.Property<float>("RearRight")
                                 .HasColumnType("real");
 
-                            b1.HasKey("PhysicsDataTimestamp", "PhysicsDataId");
+                            b1.HasKey("PhysicsDataTimestamp", "PhysicsDataId", "PhysicsDataSessionId");
 
                             b1.ToTable("PhysicsData");
 
                             b1.WithOwner()
-                                .HasForeignKey("PhysicsDataTimestamp", "PhysicsDataId");
+                                .HasForeignKey("PhysicsDataTimestamp", "PhysicsDataId", "PhysicsDataSessionId");
                         });
 
                     b.OwnsOne("AssettoCorsaTelemetry.Core.Entities.WheelData", "SuspensionHeight", b1 =>
@@ -422,6 +449,9 @@ namespace AssettoCorsaTelemetry.DAL.Migrations
                             b1.Property<Guid>("PhysicsDataId")
                                 .HasColumnType("uuid");
 
+                            b1.Property<Guid>("PhysicsDataSessionId")
+                                .HasColumnType("uuid");
+
                             b1.Property<float>("FrontLeft")
                                 .HasColumnType("real");
 
@@ -434,12 +464,12 @@ namespace AssettoCorsaTelemetry.DAL.Migrations
                             b1.Property<float>("RearRight")
                                 .HasColumnType("real");
 
-                            b1.HasKey("PhysicsDataTimestamp", "PhysicsDataId");
+                            b1.HasKey("PhysicsDataTimestamp", "PhysicsDataId", "PhysicsDataSessionId");
 
                             b1.ToTable("PhysicsData");
 
                             b1.WithOwner()
-                                .HasForeignKey("PhysicsDataTimestamp", "PhysicsDataId");
+                                .HasForeignKey("PhysicsDataTimestamp", "PhysicsDataId", "PhysicsDataSessionId");
                         });
 
                     b.OwnsOne("AssettoCorsaTelemetry.Core.Entities.WheelData", "TyreDirtyLevel", b1 =>
@@ -450,6 +480,9 @@ namespace AssettoCorsaTelemetry.DAL.Migrations
                             b1.Property<Guid>("PhysicsDataId")
                                 .HasColumnType("uuid");
 
+                            b1.Property<Guid>("PhysicsDataSessionId")
+                                .HasColumnType("uuid");
+
                             b1.Property<float>("FrontLeft")
                                 .HasColumnType("real");
 
@@ -462,12 +495,12 @@ namespace AssettoCorsaTelemetry.DAL.Migrations
                             b1.Property<float>("RearRight")
                                 .HasColumnType("real");
 
-                            b1.HasKey("PhysicsDataTimestamp", "PhysicsDataId");
+                            b1.HasKey("PhysicsDataTimestamp", "PhysicsDataId", "PhysicsDataSessionId");
 
                             b1.ToTable("PhysicsData");
 
                             b1.WithOwner()
-                                .HasForeignKey("PhysicsDataTimestamp", "PhysicsDataId");
+                                .HasForeignKey("PhysicsDataTimestamp", "PhysicsDataId", "PhysicsDataSessionId");
                         });
 
                     b.OwnsOne("AssettoCorsaTelemetry.Core.Entities.WheelData", "TyreLoadedRadius", b1 =>
@@ -478,6 +511,9 @@ namespace AssettoCorsaTelemetry.DAL.Migrations
                             b1.Property<Guid>("PhysicsDataId")
                                 .HasColumnType("uuid");
 
+                            b1.Property<Guid>("PhysicsDataSessionId")
+                                .HasColumnType("uuid");
+
                             b1.Property<float>("FrontLeft")
                                 .HasColumnType("real");
 
@@ -490,12 +526,12 @@ namespace AssettoCorsaTelemetry.DAL.Migrations
                             b1.Property<float>("RearRight")
                                 .HasColumnType("real");
 
-                            b1.HasKey("PhysicsDataTimestamp", "PhysicsDataId");
+                            b1.HasKey("PhysicsDataTimestamp", "PhysicsDataId", "PhysicsDataSessionId");
 
                             b1.ToTable("PhysicsData");
 
                             b1.WithOwner()
-                                .HasForeignKey("PhysicsDataTimestamp", "PhysicsDataId");
+                                .HasForeignKey("PhysicsDataTimestamp", "PhysicsDataId", "PhysicsDataSessionId");
                         });
 
                     b.OwnsOne("AssettoCorsaTelemetry.Core.Entities.WheelData", "TyreRadius", b1 =>
@@ -506,6 +542,9 @@ namespace AssettoCorsaTelemetry.DAL.Migrations
                             b1.Property<Guid>("PhysicsDataId")
                                 .HasColumnType("uuid");
 
+                            b1.Property<Guid>("PhysicsDataSessionId")
+                                .HasColumnType("uuid");
+
                             b1.Property<float>("FrontLeft")
                                 .HasColumnType("real");
 
@@ -518,12 +557,12 @@ namespace AssettoCorsaTelemetry.DAL.Migrations
                             b1.Property<float>("RearRight")
                                 .HasColumnType("real");
 
-                            b1.HasKey("PhysicsDataTimestamp", "PhysicsDataId");
+                            b1.HasKey("PhysicsDataTimestamp", "PhysicsDataId", "PhysicsDataSessionId");
 
                             b1.ToTable("PhysicsData");
 
                             b1.WithOwner()
-                                .HasForeignKey("PhysicsDataTimestamp", "PhysicsDataId");
+                                .HasForeignKey("PhysicsDataTimestamp", "PhysicsDataId", "PhysicsDataSessionId");
                         });
 
                     b.OwnsOne("AssettoCorsaTelemetry.Core.Entities.WheelData", "TyreSlip", b1 =>
@@ -534,32 +573,7 @@ namespace AssettoCorsaTelemetry.DAL.Migrations
                             b1.Property<Guid>("PhysicsDataId")
                                 .HasColumnType("uuid");
 
-                            b1.Property<float>("FrontLeft")
-                                .HasColumnType("real");
-
-                            b1.Property<float>("FrontRight")
-                                .HasColumnType("real");
-
-                            b1.Property<float>("RearLeft")
-                                .HasColumnType("real");
-
-                            b1.Property<float>("RearRight")
-                                .HasColumnType("real");
-
-                            b1.HasKey("PhysicsDataTimestamp", "PhysicsDataId");
-
-                            b1.ToTable("PhysicsData");
-
-                            b1.WithOwner()
-                                .HasForeignKey("PhysicsDataTimestamp", "PhysicsDataId");
-                        });
-
-                    b.OwnsOne("AssettoCorsaTelemetry.Core.Entities.WheelData", "WheelAngularSpeed", b1 =>
-                        {
-                            b1.Property<DateTimeOffset>("PhysicsDataTimestamp")
-                                .HasColumnType("timestamp with time zone");
-
-                            b1.Property<Guid>("PhysicsDataId")
+                            b1.Property<Guid>("PhysicsDataSessionId")
                                 .HasColumnType("uuid");
 
                             b1.Property<float>("FrontLeft")
@@ -574,12 +588,43 @@ namespace AssettoCorsaTelemetry.DAL.Migrations
                             b1.Property<float>("RearRight")
                                 .HasColumnType("real");
 
-                            b1.HasKey("PhysicsDataTimestamp", "PhysicsDataId");
+                            b1.HasKey("PhysicsDataTimestamp", "PhysicsDataId", "PhysicsDataSessionId");
 
                             b1.ToTable("PhysicsData");
 
                             b1.WithOwner()
-                                .HasForeignKey("PhysicsDataTimestamp", "PhysicsDataId");
+                                .HasForeignKey("PhysicsDataTimestamp", "PhysicsDataId", "PhysicsDataSessionId");
+                        });
+
+                    b.OwnsOne("AssettoCorsaTelemetry.Core.Entities.WheelData", "WheelAngularSpeed", b1 =>
+                        {
+                            b1.Property<DateTimeOffset>("PhysicsDataTimestamp")
+                                .HasColumnType("timestamp with time zone");
+
+                            b1.Property<Guid>("PhysicsDataId")
+                                .HasColumnType("uuid");
+
+                            b1.Property<Guid>("PhysicsDataSessionId")
+                                .HasColumnType("uuid");
+
+                            b1.Property<float>("FrontLeft")
+                                .HasColumnType("real");
+
+                            b1.Property<float>("FrontRight")
+                                .HasColumnType("real");
+
+                            b1.Property<float>("RearLeft")
+                                .HasColumnType("real");
+
+                            b1.Property<float>("RearRight")
+                                .HasColumnType("real");
+
+                            b1.HasKey("PhysicsDataTimestamp", "PhysicsDataId", "PhysicsDataSessionId");
+
+                            b1.ToTable("PhysicsData");
+
+                            b1.WithOwner()
+                                .HasForeignKey("PhysicsDataTimestamp", "PhysicsDataId", "PhysicsDataSessionId");
                         });
 
                     b.Navigation("AccGForces")
