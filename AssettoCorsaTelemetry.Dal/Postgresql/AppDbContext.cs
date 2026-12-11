@@ -25,7 +25,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         {
             entity.ToTable("PhysicsData");
 
-            entity.HasKey(x => new { x.Timestamp, x.Id });
+            entity.HasKey(x => new { x.Timestamp, x.Id, x.SessionId });
 
             entity.Property(x => x.Timestamp)
                 .IsRequired();
